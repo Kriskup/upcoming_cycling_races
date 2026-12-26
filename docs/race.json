@@ -1,13 +1,30 @@
 {
-  "calendar_pending": true,
-  "pre_race": false,
+  "calendar_pending": false,
+  "pre_race": true,
   "race_over": false,
   "rest_day": false,
   "race_day_waiting": false,
-  "race_title": "",
-  "race_year": "",
+  "race_title": "2027 Tour Down Under",
+  "race_year": "2027",
   "pre_headline": "THE NEXT RACE IS COMING",
-  "feed_title": "Cycling Race Tracker",
+  "feed_title": "Tour Down Under",
   "generated_for": "2026-12-25",
-  "gc": []
+  "gc": [],
+  "days_to_start": 25,
+  "ov_date": "19–24 Jan",
+  "ov_stages": 6,
+  "ov_distance": "0",
+  "next_stage_no": 1,
+  "next_start": "",
+  "next_finish": "",
+  "next_date": "19 January",
+  "next_type": "",
+  "next_km": "",
+  "next_gain": 0,
+  "missing_details": [
+    "start",
+    "finish",
+    "type",
+    "km"
+  ]
 }
