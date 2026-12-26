@@ -2,8 +2,8 @@
 """Build docs/race.json for the TRMNL race viewer from races.json.
 
 Rules (America/New_York dates):
-- A stage race under way shows TOMORROW's stage. If tomorrow is a rest day
-  (no stage, but more stages later), it shows the rest-day view with the next stage.
+- A stage race under way shows TODAY's stage, with the stages still to come as the
+  countdown. On a rest day it shows REST DAY and the next stage.
 - Otherwise the next upcoming race is shown: the earliest start date. If two races
   start on the same day, the World Tour race is shown.
 - If nothing is upcoming, the "MORE RACING TO COME" screen is shown.
@@ -141,19 +141,28 @@ def pre_race_output(race, today):
 
 
 def racing_output(race, stage, today, rest=False):
+    """Racing view: today's stage, with the stages still to come as the countdown."""
     out = base_output(today)
+    later = [st for st in race["stages"] if st["date"] > stage["date"]]
+    to_go = len(later)
     out.update({
         "race_title": f"{race['start'].year} {race['name']}",
         "race_year": str(race["start"].year),
         "feed_title": banner(race),
         "ov_date": fmt_range(race["start"], race["end"]),
         "ov_stages": len(race["stages"]),
-        "stage_tag": "TOMORROW'S STAGE",
+        "stage_tag": "TODAY'S STAGE",
         "winner_tag": "YESTERDAY'S STAGE WINNER",
+        "stages_to_go": to_go,
+        "countdown_label": "STAGE TO GO" if to_go == 1 else "STAGES TO GO",
     })
     if rest:
         out["rest_day"] = True
-        out["rest_when"] = "TOMORROW"
+        out["rest_when"] = "TODAY"
+        out["stage_tag"] = "NEXT STAGE"
+        out["pre_headline"] = "REST DAY"
+    else:
+        out["pre_headline"] = f"STAGE {stage['stage']} TODAY"
     out.update(stage_fields(stage))
     return out
 
@@ -161,14 +170,14 @@ def racing_output(race, stage, today, rest=False):
 def build(races, today):
     tomorrow = today + timedelta(days=1)
 
-    # 1. A stage race under way: show tomorrow's stage, or the next stage after a rest day.
+    # 1. A stage race under way: today's stage. On a rest day, the next stage.
     for race in races:
         if len(race["stages"]) < 2 or not (race["start"] <= today <= race["end"]):
             continue
-        tomorrow_stages = [s for s in race["stages"] if s["date"] == tomorrow]
-        if tomorrow_stages:
-            return racing_output(race, tomorrow_stages[0], today)
-        later = [s for s in race["stages"] if s["date"] > tomorrow]
+        today_stages = [st for st in race["stages"] if st["date"] == today]
+        if today_stages:
+            return racing_output(race, today_stages[0], today)
+        later = [st for st in race["stages"] if st["date"] > today]
         if later:
             return racing_output(race, later[0], today, rest=True)
 

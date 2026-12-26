@@ -50,8 +50,8 @@ Stages are numbered in date order after rest days are removed.
 
 ## How the viewer picks what to show
 
-1. During a stage race, it shows tomorrow's stage. On a rest day, it shows the
-   next stage, with the rest-day view.
+1. During a stage race, it shows today's stage, with the stages still to come as the
+   countdown. On a rest day, it shows REST DAY and the next stage.
 2. Otherwise, it shows the next upcoming race by start date. If two races start on
    the same day, the World Tour race is shown.
 3. If nothing is upcoming, it shows "more racing to come".
