@@ -135,6 +135,7 @@ def pre_race_output(race, today):
         "feed_title": banner(race),
     })
     out["one_day"] = len(race["stages"]) == 1
+    out["pre_headline"] = f"{race['name']} is coming".upper()
     out.update(stage_fields(race["stages"][0]))
     return out
 
