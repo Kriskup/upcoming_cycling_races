@@ -108,6 +108,7 @@ def base_output(today):
         "pre_headline": "THE NEXT RACE IS COMING",
         "feed_title": "Cycling Race Tracker",
         "generated_for": today.isoformat(),
+        "one_day": False,
         "gc": [],
     }
 
@@ -127,6 +128,7 @@ def pre_race_output(race, today):
         "ov_distance": f"{total_km:,.0f}",
         "feed_title": race["name"],
     })
+    out["one_day"] = len(race["stages"]) == 1
     out.update(stage_fields(race["stages"][0]))
     return out
 
