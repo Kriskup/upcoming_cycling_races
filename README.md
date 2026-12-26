@@ -15,8 +15,8 @@ same date for both. Stage races get one stage per calendar day automatically.
 {"name": "Tour de France", "series": "world_tour", "start": "2027-07-02", "end": "2027-07-25"}
 ```
 
-Use `series` `world_tour` for World Tour races, which take priority, or
-`cyclocross` for cyclo-cross rounds.
+Use `series` `world_tour` for World Tour races, or `cyclocross` for cyclo-cross
+rounds. The series only decides which race wins when two start on the same day.
 
 ## Filling in details
 
@@ -52,8 +52,8 @@ Stages are numbered in date order after rest days are removed.
 
 1. During a stage race, it shows tomorrow's stage. On a rest day, it shows the
    next stage, with the rest-day view.
-2. Otherwise, it shows the next upcoming race. World Tour races come first, then
-   the earliest start.
+2. Otherwise, it shows the next upcoming race by start date. If two races start on
+   the same day, the World Tour race is shown.
 3. If nothing is upcoming, it shows "more racing to come".
 
 ## Running it locally

@@ -4,8 +4,8 @@
 Rules (America/New_York dates):
 - A stage race under way shows TOMORROW's stage. If tomorrow is a rest day
   (no stage, but more stages later), it shows the rest-day view with the next stage.
-- Otherwise the next upcoming race is shown. World Tour races come before other
-  series; within a series the earliest start wins.
+- Otherwise the next upcoming race is shown: the earliest start date. If two races
+  start on the same day, the World Tour race is shown.
 - If nothing is upcoming, the "MORE RACING TO COME" screen is shown.
 
 Each race becomes one stage per calendar day from start to end, with empty
@@ -166,7 +166,7 @@ def build(races, today):
     # 2. Next upcoming race, World Tour first, then earliest start.
     upcoming = [r for r in races if r["start"] >= today]
     if upcoming:
-        upcoming.sort(key=lambda r: (0 if r["series"] == "world_tour" else 1, r["start"]))
+        upcoming.sort(key=lambda r: (r["start"], 0 if r["series"] == "world_tour" else 1))
         return pre_race_output(upcoming[0], today)
 
     # 3. Nothing left to show.
