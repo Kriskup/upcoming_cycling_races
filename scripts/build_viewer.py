@@ -2,11 +2,15 @@
 """Build docs/race.json for the TRMNL race viewer from races.json.
 
 Rules (America/New_York dates):
-- A stage race that is under way shows TOMORROW's stage. If tomorrow is a rest day
+- A stage race under way shows TOMORROW's stage. If tomorrow is a rest day
   (no stage, but more stages later), it shows the rest-day view with the next stage.
 - Otherwise the next upcoming race is shown. World Tour races come before other
   series; within a series the earliest start wins.
 - If nothing is upcoming, the "MORE RACING TO COME" screen is shown.
+
+Each race becomes one stage per calendar day from start to end, with empty
+details. Days listed in "rest_days" are left out. Details entered in "stages"
+override a day by its date. Any empty detail is reported as a warning.
 
 Usage:
   python scripts/build_viewer.py                 # uses today's date in New York
@@ -20,27 +24,53 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("America/New_York")
-PRIORITY = {"world_tour": 0}  # any other series sorts after World Tour
+DETAIL_FIELDS = ("start", "finish", "type", "km")
+
+
+def expand_stages(r):
+    start = date.fromisoformat(r["start"])
+    end = date.fromisoformat(r.get("end", r["start"]))
+    if end < start:
+        raise ValueError(f"{r['name']}: end date is before start date")
+    overrides = {date.fromisoformat(s["date"]): s for s in r.get("stages", [])}
+    rest = {date.fromisoformat(d) for d in r.get("rest_days", [])}
+    stages = []
+    for i in range((end - start).days + 1):
+        day = start + timedelta(days=i)
+        if day in rest and day not in overrides:
+            continue
+        s = overrides.get(day, {})
+        stages.append({
+            "date": day,
+            "start": s.get("start", ""),
+            "finish": s.get("finish", ""),
+            "type": s.get("type", ""),
+            "km": s.get("km"),
+            "gain": s.get("gain", 0),
+        })
+    for n, s in enumerate(stages, 1):
+        s["stage"] = n
+    return start, end, stages
 
 
 def parse_races(data):
     races = []
     for r in data.get("races", []):
-        start = date.fromisoformat(r["start"])
-        end = date.fromisoformat(r.get("end", r["start"]))
-        stages = sorted(r.get("stages", []), key=lambda s: s["date"])
+        start, end, stages = expand_stages(r)
         if not stages:
-            raise ValueError(f"{r['name']} has no stages")
+            raise ValueError(f"{r['name']} has no stages left after rest days")
         races.append({
             "name": r["name"],
             "series": r.get("series", "other"),
             "start": start,
             "end": end,
-            "stages": [
-                {**s, "date": date.fromisoformat(s["date"])} for s in stages
-            ],
+            "stages": stages,
         })
     return races
+
+
+def missing(stage):
+    return [f for f in DETAIL_FIELDS if stage[f] in ("", None)]
 
 
 def fmt_range(start, end):
@@ -53,14 +83,16 @@ def fmt_range(start, end):
 
 def stage_fields(stage):
     """Template fields for one stage, using the names the TRMNL template reads."""
+    km = stage["km"]
     return {
         "next_stage_no": stage["stage"],
         "next_start": stage["start"],
         "next_finish": stage["finish"],
         "next_date": f"{stage['date'].day} {stage['date']:%B}",
-        "next_type": stage.get("type", ""),
-        "next_km": f"{stage['km']} km" if stage.get("km") is not None else "",
-        "next_gain": stage.get("gain", 0),
+        "next_type": stage["type"],
+        "next_km": f"{km} km" if km not in ("", None) else "",
+        "next_gain": stage["gain"],
+        "missing_details": missing(stage),
     }
 
 
@@ -83,8 +115,7 @@ def base_output(today):
 def pre_race_output(race, today):
     out = base_output(today)
     days = (race["start"] - today).days
-    total_km = sum(s.get("km") or 0 for s in race["stages"])
-    first = race["stages"][0]
+    total_km = sum(s["km"] or 0 for s in race["stages"] if s["km"] not in ("", None))
     out.update({
         "pre_race": True,
         "race_title": f"{race['start'].year} {race['name']}",
@@ -96,7 +127,7 @@ def pre_race_output(race, today):
         "ov_distance": f"{total_km:,.0f}",
         "feed_title": race["name"],
     })
-    out.update(stage_fields(first))
+    out.update(stage_fields(race["stages"][0]))
     return out
 
 
@@ -135,13 +166,24 @@ def build(races, today):
     # 2. Next upcoming race, World Tour first, then earliest start.
     upcoming = [r for r in races if r["start"] >= today]
     if upcoming:
-        upcoming.sort(key=lambda r: (PRIORITY.get(r["series"], 1), r["start"]))
+        upcoming.sort(key=lambda r: (0 if r["series"] == "world_tour" else 1, r["start"]))
         return pre_race_output(upcoming[0], today)
 
     # 3. Nothing left to show.
     out = base_output(today)
     out["calendar_pending"] = True
     return out
+
+
+def warnings(races):
+    lines = []
+    for r in races:
+        gaps = [s for s in r["stages"] if missing(s)]
+        if gaps:
+            lines.append(
+                f"{r['name']} ({r['start']}): {len(gaps)} of {len(r['stages'])} stages need details"
+            )
+    return lines
 
 
 def main():
@@ -155,8 +197,11 @@ def main():
     races = parse_races(json.loads(args.races.read_text(encoding="utf-8")))
     output = build(races, today)
 
+    for line in warnings(races):
+        print(f"::warning::{line}")
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(output, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     print(f"Wrote {args.out} for {today}: {'pending' if output['calendar_pending'] else output['race_title']}")
 
 
