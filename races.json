@@ -154,7 +154,8 @@
       "name": "Tour de France",
       "series": "world_tour",
       "start": "2027-07-02",
-      "end": "2027-07-25"
+      "end": "2027-07-25",
+      "rest_days": ["2027-07-05", "2027-07-12"]
     },
     {
       "name": "Clásica de San Sebastián",
