@@ -1,52 +1,304 @@
 {
   "races": [
-    {"name": "Tour Down Under", "series": "world_tour", "start": "2027-01-19", "end": "2027-01-24"},
-    {"name": "Cadel Evans Great Ocean Road Race", "series": "world_tour", "start": "2027-01-31", "end": "2027-01-31"},
-    {"name": "UAE Tour", "series": "world_tour", "start": "2027-02-15", "end": "2027-02-21"},
-    {"name": "Omloop Het Nieuwsblad", "series": "world_tour", "start": "2027-02-27", "end": "2027-02-27"},
-    {"name": "Strade Bianche", "series": "world_tour", "start": "2027-03-06", "end": "2027-03-06"},
-    {"name": "Paris–Nice", "series": "world_tour", "start": "2027-03-07", "end": "2027-03-14"},
-    {"name": "Tirreno–Adriatico", "series": "world_tour", "start": "2027-03-08", "end": "2027-03-14"},
-    {"name": "Milan–San Remo", "series": "world_tour", "start": "2027-03-20", "end": "2027-03-20"},
-    {"name": "Volta a Catalunya", "series": "world_tour", "start": "2027-03-22", "end": "2027-03-28"},
-    {"name": "Classic Brugge–De Panne", "series": "world_tour", "start": "2027-03-24", "end": "2027-03-24"},
-    {"name": "E3 Saxo Classic", "series": "world_tour", "start": "2027-03-26", "end": "2027-03-26"},
-    {"name": "Gent-Wevelgem", "series": "world_tour", "start": "2027-03-28", "end": "2027-03-28"},
-    {"name": "Dwars door Vlaanderen", "series": "world_tour", "start": "2027-03-31", "end": "2027-03-31"},
-    {"name": "Tour of the Basque Country", "series": "world_tour", "start": "2027-04-05", "end": "2027-04-10"},
-    {"name": "Tour of Flanders", "series": "world_tour", "start": "2027-04-04", "end": "2027-04-04"},
-    {"name": "Paris–Roubaix", "series": "world_tour", "start": "2027-04-11", "end": "2027-04-11"},
-    {"name": "Amstel Gold Race", "series": "world_tour", "start": "2027-04-18", "end": "2027-04-18"},
-    {"name": "La Flèche Wallonne", "series": "world_tour", "start": "2027-04-21", "end": "2027-04-21"},
-    {"name": "Liège–Bastogne–Liège", "series": "world_tour", "start": "2027-04-25", "end": "2027-04-25"},
-    {"name": "Tour de Romandie", "series": "world_tour", "start": "2027-04-27", "end": "2027-05-02"},
-    {"name": "Eschborn–Frankfurt", "series": "world_tour", "start": "2027-05-01", "end": "2027-05-01"},
-    {"name": "Giro d'Italia", "series": "world_tour", "start": "2027-05-08", "end": "2027-05-30"},
-    {"name": "Tour Auvergne-Rhône-Alpes", "series": "world_tour", "start": "2027-06-06", "end": "2027-06-13"},
-    {"name": "Copenhagen Sprint", "series": "world_tour", "start": "2027-06-13", "end": "2027-06-13"},
-    {"name": "Tour de Suisse", "series": "world_tour", "start": "2027-06-16", "end": "2027-06-20"},
-    {"name": "Tour de France", "series": "world_tour", "start": "2027-07-02", "end": "2027-07-25"},
-    {"name": "Clásica de San Sebastián", "series": "world_tour", "start": "2027-07-31", "end": "2027-07-31"},
-    {"name": "Tour de Pologne", "series": "world_tour", "start": "2027-08-02", "end": "2027-08-08"},
-    {"name": "Hamburg Cyclassics", "series": "world_tour", "start": "2027-08-15", "end": "2027-08-15"},
-    {"name": "Renewi Tour", "series": "world_tour", "start": "2027-08-18", "end": "2027-08-22"},
-    {"name": "Bretagne Classic", "series": "world_tour", "start": "2027-08-22", "end": "2027-08-22"},
-    {"name": "Vuelta a España", "series": "world_tour", "start": "2027-09-04", "end": "2027-09-24"},
-    {"name": "Grand Prix Cycliste de Québec", "series": "world_tour", "start": "2027-09-10", "end": "2027-09-10"},
-    {"name": "Grand Prix Cycliste de Montréal", "series": "world_tour", "start": "2027-09-12", "end": "2027-09-12"},
-    {"name": "Tour of Guangxi", "series": "world_tour", "start": "2027-10-12", "end": "2027-10-17"},
-    {"name": "Il Lombardia", "series": "world_tour", "start": "2027-10-09", "end": "2027-10-09"},
-    {"name": "Cyclo-cross Ostrava", "series": "cyclocross", "start": "2026-11-27", "end": "2026-11-27"},
-    {"name": "Cyclo-cross Tábor", "series": "cyclocross", "start": "2026-11-29", "end": "2026-11-29"},
-    {"name": "Cyclo-cross Glasgow", "series": "cyclocross", "start": "2026-12-13", "end": "2026-12-13"},
-    {"name": "Scheldecross Antwerpen", "series": "cyclocross", "start": "2026-12-19", "end": "2026-12-19"},
-    {"name": "Duinencross Koksijde", "series": "cyclocross", "start": "2026-12-20", "end": "2026-12-20"},
-    {"name": "Cyclo-cross Gavere", "series": "cyclocross", "start": "2026-12-26", "end": "2026-12-26"},
-    {"name": "Citadelcross Namur", "series": "cyclocross", "start": "2026-12-27", "end": "2026-12-27"},
-    {"name": "Cyclo-cross Besançon", "series": "cyclocross", "start": "2026-12-29", "end": "2026-12-29"},
-    {"name": "Cyclo-cross Zonhoven", "series": "cyclocross", "start": "2027-01-03", "end": "2027-01-03"},
-    {"name": "Cyclo-cross Benidorm", "series": "cyclocross", "start": "2027-01-17", "end": "2027-01-17"},
-    {"name": "Cyclo-cross Hamme", "series": "cyclocross", "start": "2027-01-23", "end": "2027-01-23"},
-    {"name": "Grand Prix Adrie van der Poel", "series": "cyclocross", "start": "2027-01-24", "end": "2027-01-24"}
+    {
+      "name": "Tour Down Under",
+      "series": "world_tour",
+      "start": "2027-01-19",
+      "end": "2027-01-24"
+    },
+    {
+      "name": "Cadel Evans Great Ocean Road Race",
+      "series": "world_tour",
+      "start": "2027-01-31",
+      "end": "2027-01-31"
+    },
+    {
+      "name": "UAE Tour",
+      "series": "world_tour",
+      "start": "2027-02-15",
+      "end": "2027-02-21"
+    },
+    {
+      "name": "Omloop Het Nieuwsblad",
+      "series": "world_tour",
+      "start": "2027-02-27",
+      "end": "2027-02-27"
+    },
+    {
+      "name": "Strade Bianche",
+      "series": "world_tour",
+      "start": "2027-03-06",
+      "end": "2027-03-06"
+    },
+    {
+      "name": "Paris–Nice",
+      "series": "world_tour",
+      "start": "2027-03-07",
+      "end": "2027-03-14"
+    },
+    {
+      "name": "Tirreno–Adriatico",
+      "series": "world_tour",
+      "start": "2027-03-08",
+      "end": "2027-03-14"
+    },
+    {
+      "name": "Milan–San Remo",
+      "series": "world_tour",
+      "start": "2027-03-20",
+      "end": "2027-03-20"
+    },
+    {
+      "name": "Volta a Catalunya",
+      "series": "world_tour",
+      "start": "2027-03-22",
+      "end": "2027-03-28"
+    },
+    {
+      "name": "Classic Brugge–De Panne",
+      "series": "world_tour",
+      "start": "2027-03-24",
+      "end": "2027-03-24"
+    },
+    {
+      "name": "E3 Saxo Classic",
+      "series": "world_tour",
+      "start": "2027-03-26",
+      "end": "2027-03-26"
+    },
+    {
+      "name": "Gent-Wevelgem",
+      "series": "world_tour",
+      "start": "2027-03-28",
+      "end": "2027-03-28"
+    },
+    {
+      "name": "Dwars door Vlaanderen",
+      "series": "world_tour",
+      "start": "2027-03-31",
+      "end": "2027-03-31"
+    },
+    {
+      "name": "Tour of the Basque Country",
+      "series": "world_tour",
+      "start": "2027-04-05",
+      "end": "2027-04-10"
+    },
+    {
+      "name": "Tour of Flanders",
+      "series": "world_tour",
+      "start": "2027-04-04",
+      "end": "2027-04-04"
+    },
+    {
+      "name": "Paris–Roubaix",
+      "series": "world_tour",
+      "start": "2027-04-11",
+      "end": "2027-04-11"
+    },
+    {
+      "name": "Amstel Gold Race",
+      "series": "world_tour",
+      "start": "2027-04-18",
+      "end": "2027-04-18"
+    },
+    {
+      "name": "La Flèche Wallonne",
+      "series": "world_tour",
+      "start": "2027-04-21",
+      "end": "2027-04-21"
+    },
+    {
+      "name": "Liège–Bastogne–Liège",
+      "series": "world_tour",
+      "start": "2027-04-25",
+      "end": "2027-04-25"
+    },
+    {
+      "name": "Tour de Romandie",
+      "series": "world_tour",
+      "start": "2027-04-27",
+      "end": "2027-05-02"
+    },
+    {
+      "name": "Eschborn–Frankfurt",
+      "series": "world_tour",
+      "start": "2027-05-01",
+      "end": "2027-05-01"
+    },
+    {
+      "name": "Giro d'Italia",
+      "series": "world_tour",
+      "start": "2027-05-08",
+      "end": "2027-05-30"
+    },
+    {
+      "name": "Tour Auvergne-Rhône-Alpes",
+      "series": "world_tour",
+      "start": "2027-06-06",
+      "end": "2027-06-13"
+    },
+    {
+      "name": "Copenhagen Sprint",
+      "series": "world_tour",
+      "start": "2027-06-13",
+      "end": "2027-06-13"
+    },
+    {
+      "name": "Tour de Suisse",
+      "series": "world_tour",
+      "start": "2027-06-16",
+      "end": "2027-06-20"
+    },
+    {
+      "name": "Tour de France",
+      "series": "world_tour",
+      "start": "2027-07-02",
+      "end": "2027-07-25"
+    },
+    {
+      "name": "Clásica de San Sebastián",
+      "series": "world_tour",
+      "start": "2027-07-31",
+      "end": "2027-07-31"
+    },
+    {
+      "name": "Tour de Pologne",
+      "series": "world_tour",
+      "start": "2027-08-02",
+      "end": "2027-08-08"
+    },
+    {
+      "name": "Hamburg Cyclassics",
+      "series": "world_tour",
+      "start": "2027-08-15",
+      "end": "2027-08-15"
+    },
+    {
+      "name": "Renewi Tour",
+      "series": "world_tour",
+      "start": "2027-08-18",
+      "end": "2027-08-22"
+    },
+    {
+      "name": "Bretagne Classic",
+      "series": "world_tour",
+      "start": "2027-08-22",
+      "end": "2027-08-22"
+    },
+    {
+      "name": "Vuelta a España",
+      "series": "world_tour",
+      "start": "2027-09-04",
+      "end": "2027-09-24"
+    },
+    {
+      "name": "Grand Prix Cycliste de Québec",
+      "series": "world_tour",
+      "start": "2027-09-10",
+      "end": "2027-09-10"
+    },
+    {
+      "name": "Grand Prix Cycliste de Montréal",
+      "series": "world_tour",
+      "start": "2027-09-12",
+      "end": "2027-09-12"
+    },
+    {
+      "name": "Tour of Guangxi",
+      "series": "world_tour",
+      "start": "2027-10-12",
+      "end": "2027-10-17"
+    },
+    {
+      "name": "Il Lombardia",
+      "series": "world_tour",
+      "start": "2027-10-09",
+      "end": "2027-10-09"
+    },
+    {
+      "name": "Cyclo-cross Ostrava",
+      "series": "cyclocross",
+      "start": "2026-11-27",
+      "end": "2026-11-27",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Tábor",
+      "series": "cyclocross",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Glasgow",
+      "series": "cyclocross",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Scheldecross Antwerpen",
+      "series": "cyclocross",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Duinencross Koksijde",
+      "series": "cyclocross",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Gavere",
+      "series": "cyclocross",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Citadelcross Namur",
+      "series": "cyclocross",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Besançon",
+      "series": "cyclocross",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Zonhoven",
+      "series": "cyclocross",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Benidorm",
+      "series": "cyclocross",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Cyclo-cross Hamme",
+      "series": "cyclocross",
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    },
+    {
+      "name": "Grand Prix Adrie van der Poel",
+      "series": "cyclocross",
+      "start": "2027-01-24",
+      "end": "2027-01-24",
+      "series_name": "2026–27 UCI Cyclo-cross World Cup"
+    }
   ]
 }

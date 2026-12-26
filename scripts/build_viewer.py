@@ -62,11 +62,17 @@ def parse_races(data):
         races.append({
             "name": r["name"],
             "series": r.get("series", "other"),
+            "series_name": r.get("series_name"),
             "start": start,
             "end": end,
             "stages": stages,
         })
     return races
+
+
+def banner(race):
+    """Footer banner: the series name if given, otherwise year and race name."""
+    return race["series_name"] or f"{race['start'].year} {race['name']}"
 
 
 def missing(stage):
@@ -126,7 +132,7 @@ def pre_race_output(race, today):
         "ov_date": fmt_range(race["start"], race["end"]),
         "ov_stages": len(race["stages"]),
         "ov_distance": f"{total_km:,.0f}",
-        "feed_title": race["name"],
+        "feed_title": banner(race),
     })
     out["one_day"] = len(race["stages"]) == 1
     out.update(stage_fields(race["stages"][0]))
@@ -138,7 +144,7 @@ def racing_output(race, stage, today, rest=False):
     out.update({
         "race_title": f"{race['start'].year} {race['name']}",
         "race_year": str(race["start"].year),
-        "feed_title": race["name"],
+        "feed_title": banner(race),
         "ov_date": fmt_range(race["start"], race["end"]),
         "ov_stages": len(race["stages"]),
         "stage_tag": "TOMORROW'S STAGE",
